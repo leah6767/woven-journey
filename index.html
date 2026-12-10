@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woven Journey · Sadu pattern generator</title>
+<style>
+  :root{--red:#8E1F1C;--black:#1B1714;--cream:#EFE4CC;--ochre:#C2862E;--ink:#2A2420;--bg:#F7F1E5}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink)}
+  header{padding:28px 24px 8px;max-width:1080px;margin:0 auto}
+  h1{margin:0;font-size:30px;letter-spacing:.5px}
+  header p{margin:6px 0 0;color:#6b5d50;font-size:16px;max-width:680px}
+  main{max-width:1080px;margin:0 auto;padding:16px 24px 48px;display:grid;grid-template-columns:320px 1fr;gap:28px}
+  @media(max-width:820px){main{grid-template-columns:1fr}}
+  .panel{background:#fff;border:1px solid #e3d8c3;border-radius:10px;padding:18px}
+  label{display:block;font-size:13px;font-family:system-ui,sans-serif;font-weight:600;margin:12px 0 6px;color:#4a3f36}
+  input[type=text],input[type=date],input[type=number]{width:100%;padding:9px 10px;border:1px solid #d6c9b2;border-radius:6px;font-size:15px;font-family:system-ui,sans-serif;background:#fffdf8}
+  .checks label{display:flex;align-items:center;gap:8px;font-weight:400;margin:6px 0;font-size:14px}
+  button{margin-top:16px;width:100%;padding:11px;border:0;border-radius:6px;background:var(--red);color:#fff;font-size:15px;font-family:system-ui,sans-serif;font-weight:600;cursor:pointer}
+  button:hover{background:#731815}
+  .out{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+  @media(max-width:820px){.out{grid-template-columns:1fr}}
+  #rug{display:block;max-width:100%;height:auto;filter:drop-shadow(0 6px 14px rgba(60,30,10,.25))}
+  .card{background:#fffdf8;border:1px solid #e3d8c3;border-radius:10px;padding:18px 20px}
+  .card h2{margin:0 0 4px;font-size:20px}
+  .card .sub{font-family:system-ui,sans-serif;font-size:13px;color:#7a6a5a;margin-bottom:12px}
+  .card ol{padding-left:20px;margin:0}
+  .card li{margin:8px 0;line-height:1.45;font-size:15px}
+  .card li b{color:var(--red)}
+  .note{font-family:system-ui,sans-serif;font-size:12px;color:#8a7a6a;margin-top:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <h1>Woven Journey</h1>
+  <p>Your visit to Al Dhafra, turned into a Sadu rug. Enter a festival journey and the generator turns it into a unique pattern. Each band is a traditional motif standing for one part of the visit, ready for an Al Dhafra weaver to hand-weave.</p>
+</header>
+<main>
+  <form class="panel" id="f">
+    <label for="name">Visitor name</label>
+    <input type="text" id="name" value="Mariam" maxlength="40">
+    <label for="date">Date of visit</label>
+    <input type="date" id="date" value="2026-12-18">
+    <label for="camels">Camels seen</label>
+    <input type="number" id="camels" value="5" min="0" max="12">
+    <label>Places visited</label>
+    <div class="checks">
+      <label><input type="checkbox" value="camel" checked> Camel beauty contest</label>
+      <label><input type="checkbox" value="dune" checked> Tal Moreeb dune</label>
+      <label><input type="checkbox" value="palm" checked> Liwa Date Festival</label>
+      <label><input type="checkbox" value="tent"> Heritage souq &amp; majlis</label>
+      <label><input type="checkbox" value="stars"> Night at a desert camp</label>
+      <label><input type="checkbox" value="sea"> Al Dhafra coast / Mirfa</label>
+    </div>
+    <button type="submit">Weave my journey</button>
+  </form>
+  <section class="out">
+    <svg id="rug" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="card">
+      <h2 id="title">The story in your rug</h2>
+      <div class="sub" id="sub"></div>
+      <ol id="story"></ol>
+      <p class="note">Prototype for Tatweer Hackathon Edition 2, Track 2: Community. Motif meanings are working labels and will be checked with Al Dhafra weavers before production. Each finished rug ships with a card naming its weaver.</p>
+    </div>
+  </section>
+</main>
+<script>
+const C={r:'#8E1F1C',k:'#1B1714',w:'#EFE4CC',o:'#C2862E',g:'#5B6B4A',b:'#2E3A55'};
+const W=47;           // rug width in woven cells
+const CELL=8;
+
+const BM={
+  camel:["......11..","..111.111.",".11111111.",".1111111..",".1.1..1.1.",".1.1..1.1."],
+  palm:["1..1..1",".1.1.1.","..111..","...1...","...1...","..111.."],
+  tent:["....1....","...111...","..11111..",".111.111.","111...111"],
+  star:["..1..",".1.1.","1...1",".1.1.","..1.."],
+  eye:[".1.","111",".1."]
+};
+
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return()=>{seed=(seed+0x6D2B79F5)>>>0;let t=seed;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+
+let rows=[];
+const blank=c=>Array(W).fill(c);
+function solid(c,n=1){for(let i=0;i<n;i++)rows.push(blank(c))}
+function stripe(cs){cs.forEach(c=>rows.push(blank(c)))}
+// tile a bitmap across a band, centred, `count` copies (or as many as fit)
+function band(bm,fg,bg,count,gap=2){
+  const h=bm.length,w=bm[0].length;
+  const fit=Math.floor((W-2+gap)/(w+gap));
+  let left=Math.max(1,count??fit);
+  solid(bg);
+  while(left>0){
+    const n=Math.min(left,fit);left-=n;
+    const total=n*w+(n-1)*gap, x0=Math.floor((W-total)/2);
+    for(let y=0;y<h;y++){const r=blank(bg);
+      for(let i=0;i<n;i++)for(let x=0;x<w;x++)if(bm[y][x]==='1')r[x0+i*(w+gap)+x]=fg;
+      rows.push(r)}
+    solid(bg);
+  }
+}
+function zigzag(fg,bg,amp,period){
+  for(let y=0;y<amp;y++){const r=blank(bg);
+    for(let x=0;x<W;x++){const p=x%period, d=Math.min(p,period-p); if(d*amp/(period/2)>=amp-1-y)r[x]=fg}
+    rows.push(r)}
+}
+function waves(fg,bg){for(let y=0;y<4;y++){const r=blank(bg);for(let x=0;x<W;x++)if((x+y*2)%6<2)r[x]=fg;rows.push(r)}}
+function dateBorder(day,month,fg,bg){
+  // day of month = number of 'eye' diamonds, month = ochre ticks between them
+  let left=day;
+  while(left>0){const n=Math.min(left,15);left-=n;const r1=blank(bg),r2=blank(bg),r3=blank(bg);
+    const step=n>1?Math.floor((W-4)/(n-1)):0, x0=Math.floor((W-1-(n-1)*step)/2);
+    for(let i=0;i<n;i++){const x=x0+i*step;r1[x]=fg;r2[x-1]=fg;r2[x]=fg;r2[x+1]=fg;r3[x]=fg}
+    rows.push(r1,r2,r3);}
+  const t=blank(bg);for(let i=0;i<month;i++)t[Math.floor((W-month*2)/2)+i*2]=C.o;rows.push(t);
+}
+function nameBand(name,fg,bg){
+  // each letter of the name becomes a column of the central diamond chain (letter code -> height)
+  const letters=name.toUpperCase().replace(/[^A-Z]/g,'').slice(0,9)||'X';
+  const H=7;const grid=Array.from({length:H},()=>blank(bg));
+  const span=Math.floor((W-2)/letters.length);
+  [...letters].forEach((ch,i)=>{const cx=1+i*span+Math.floor(span/2);const hgt=1+((ch.charCodeAt(0)-65)%3);
+    for(let y=0;y<H;y++){const d=Math.abs(y-3);const half=Math.max(0,hgt-d);for(let x=-half;x<=half;x++)if(cx+x>0&&cx+x<W-1)grid[y][cx+x]=fg}});
+  solid(bg);grid.forEach(r=>rows.push(r));solid(bg);
+}
+
+function weave(){
+  const name=document.getElementById('name').value.trim()||'Visitor';
+  const dateStr=document.getElementById('date').value||'2026-12-18';
+  const camels=Math.max(0,Math.min(12,+document.getElementById('camels').value||0));
+  const places=[...document.querySelectorAll('.checks input:checked')].map(i=>i.value);
+  const d=new Date(dateStr+'T12:00:00');const day=d.getDate(),month=d.getMonth()+1;
+  const R=rng(hash(name+dateStr+places.join()+camels));
+  rows=[];const story=[];
+  const pairs=[[C.r,C.k],[C.k,C.w],[C.r,C.w],[C.k,C.r]];
+  const pick=()=>pairs[Math.floor(R()*pairs.length)];
+
+  // outer border: the date
+  stripe([C.k,C.w,C.k]);dateBorder(day,month,C.r,C.w);stripe([C.k,C.w,C.r,C.r,C.w]);const borderLen=rows.length;
+  story.push(`<b>Top and bottom borders</b>: ${day} diamond "eyes" for the ${day}${['th','st','nd','rd'][(day%10<4&&Math.floor(day/10)!==1)?day%10:0]} day, and ${month} ochre threads for month ${month}. The date of your visit, woven in.`);
+
+  // name band
+  nameBand(name,C.r,C.k);
+  story.push(`<b>Name band</b>: a chain of red diamonds on black, one diamond for each letter of <i>${name.replace(/</g,'')}</i>. The size of each diamond comes from the letter, so no two names weave the same.`);
+  stripe([C.w,C.o,C.w]);
+
+  const order=['camel','dune','palm','tent','stars','sea'].filter(p=>places.includes(p));
+  for(const p of order){
+    const [fg,bg]=pick();
+    if(p==='camel'){band(BM.camel,fg===C.w?C.k:fg,bg===C.r?C.w:bg,Math.max(1,camels));
+      story.push(`<b>Camel band</b>: ${Math.max(1,camels)} camel${camels===1?'':'s'}, one for each camel you saw at the contest. The camel is wealth and patience in Bedouin life.`)}
+    if(p==='dune'){zigzag(C.o,C.w,5,10);zigzag(C.r,C.o,3,10);
+      story.push(`<b>Dune band</b>: ochre and red zigzags for the sand dunes of Tal Moreeb, the slopes the desert is known for.`)}
+    if(p==='palm'){band(BM.palm,C.g,C.w,null,3);
+      story.push(`<b>Palm band</b>: a row of date palms for the Liwa Date Festival and the oasis farms that feed the region.`)}
+    if(p==='tent'){band(BM.tent,C.w,C.k,null,3);
+      story.push(`<b>Tent band</b>: the bayt al-sha'ar (goat-hair tent) for hospitality, the majlis and the souq. Sadu was first woven to make the tent itself.`)}
+    if(p==='stars'){band(BM.star,C.o,C.k,null,3);
+      story.push(`<b>Star band</b>: ochre stars on black for a night in the desert, and the stars Bedouin used to find their way.`)}
+    if(p==='sea'){waves(C.b,C.w);
+      story.push(`<b>Water band</b>: indigo waves for the Al Dhafra coast.`)}
+    stripe([C.k,C.w,C.r,C.w,C.k]);
+  }
+  if(!order.length){band(BM.eye,C.r,C.w,null,3);story.push(`<b>Eye band</b>: rows of small diamonds, a protective motif that stands in until you add places.`);stripe([C.k,C.w,C.k])}
+
+  // mirror: Sadu pieces are often symmetric top/bottom
+  const top=rows.slice(0, rows.length);
+  rows=top.concat(top.slice(0,borderLen).reverse());
+
+  render();
+  document.getElementById('title').textContent=`${name}'s journey, in Sadu`;
+  document.getElementById('sub').textContent=`${d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})} · ${order.length} place${order.length===1?'':'s'} · ${camels} camel${camels===1?'':'s'} · pattern #${hash(name+dateStr+places.join()+camels).toString(36).toUpperCase().slice(0,6)}`;
+  document.getElementById('story').innerHTML=story.map(s=>`<li>${s}</li>`).join('');
+}
+
+function render(){
+  const svg=document.getElementById('rug');const H=rows.length;const fr=18;
+  const w=W*CELL,h=H*CELL+fr*2;
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('width',Math.min(w,376));
+  let s='';
+  // fringe
+  for(let x=4;x<w;x+=6){s+=`<line x1="${x}" y1="0" x2="${x}" y2="${fr}" stroke="#d9cbb0" stroke-width="2"/><line x1="${x}" y1="${h-fr}" x2="${x}" y2="${h}" stroke="#d9cbb0" stroke-width="2"/>`}
+  rows.forEach((r,y)=>{let x=0;while(x<W){let e=x;while(e<W&&r[e]===r[x])e++;
+    s+=`<rect x="${x*CELL}" y="${fr+y*CELL}" width="${(e-x)*CELL}" height="${CELL}" fill="${r[x]}"/>`;x=e}});
+  // subtle weft texture
+  for(let y=0;y<H;y++)s+=`<rect x="0" y="${fr+y*CELL+CELL-1}" width="${w}" height="1" fill="#000" opacity=".07"/>`;
+  svg.innerHTML=s;
+}
+
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();weave()});
+document.querySelectorAll('#f input').forEach(i=>i.addEventListener('input',weave));
+weave();
+</script>
+</body>
+</html>
