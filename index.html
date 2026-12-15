@@ -3,194 +3,218 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Woven Journey · Sadu pattern generator</title>
+<title>Woven Journey: your visit, woven in Sadu</title>
 <style>
-  :root{--red:#8E1F1C;--black:#1B1714;--cream:#EFE4CC;--ochre:#C2862E;--ink:#2A2420;--bg:#F7F1E5}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink)}
-  header{padding:28px 24px 8px;max-width:1080px;margin:0 auto}
-  h1{margin:0;font-size:30px;letter-spacing:.5px}
-  header p{margin:6px 0 0;color:#6b5d50;font-size:16px;max-width:680px}
-  main{max-width:1080px;margin:0 auto;padding:16px 24px 48px;display:grid;grid-template-columns:320px 1fr;gap:28px}
-  @media(max-width:820px){main{grid-template-columns:1fr}}
-  .panel{background:#fff;border:1px solid #e3d8c3;border-radius:10px;padding:18px}
-  label{display:block;font-size:13px;font-family:system-ui,sans-serif;font-weight:600;margin:12px 0 6px;color:#4a3f36}
-  input[type=text],input[type=date],input[type=number]{width:100%;padding:9px 10px;border:1px solid #d6c9b2;border-radius:6px;font-size:15px;font-family:system-ui,sans-serif;background:#fffdf8}
-  .checks label{display:flex;align-items:center;gap:8px;font-weight:400;margin:6px 0;font-size:14px}
-  button{margin-top:16px;width:100%;padding:11px;border:0;border-radius:6px;background:var(--red);color:#fff;font-size:15px;font-family:system-ui,sans-serif;font-weight:600;cursor:pointer}
-  button:hover{background:#731815}
-  .out{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
-  @media(max-width:820px){.out{grid-template-columns:1fr}}
-  #rug{display:block;max-width:100%;height:auto;filter:drop-shadow(0 6px 14px rgba(60,30,10,.25))}
-  .card{background:#fffdf8;border:1px solid #e3d8c3;border-radius:10px;padding:18px 20px}
-  .card h2{margin:0 0 4px;font-size:20px}
-  .card .sub{font-family:system-ui,sans-serif;font-size:13px;color:#7a6a5a;margin-bottom:12px}
-  .card ol{padding-left:20px;margin:0}
-  .card li{margin:8px 0;line-height:1.45;font-size:15px}
-  .card li b{color:var(--red)}
-  .note{font-family:system-ui,sans-serif;font-size:12px;color:#8a7a6a;margin-top:14px;line-height:1.5}
+  :root { --ground:#1b1511; --red:#a3281f; --red-d:#6e1a14; --cream:#efe6d2; --ochre:#c98a2b; --teal:#2f5d62;
+          --sand:#efe3c8; --card:#fbf5e6; --line:#d8c8a6; --ink:#2a1d14; --muted:#6f5e4c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; color:var(--ink); line-height:1.45;
+         background-color:var(--sand);
+         background-image: repeating-linear-gradient(90deg, rgba(60,40,20,.035) 0 2px, transparent 2px 7px); }
+
+  /* ---- masthead: a woven band ---- */
+  header { background:var(--ground); color:var(--cream); padding:26px 18px 0; text-align:center; }
+  header .ar { font-size:1.15rem; letter-spacing:.08em; color:var(--ochre); margin:0 0 2px; }
+  header h1 { margin:0; font-size:2.1rem; letter-spacing:.06em; font-weight:400; text-transform:uppercase; }
+  header p.sub { margin:8px auto 14px; max-width:58ch; color:#d8c9ad; }
+  .sim { display:inline-block; margin:0 0 16px; font:12px/1.2 system-ui,sans-serif; background:#33261b; color:#f0d9a8; padding:5px 10px; border:1px solid #5a4631; }
+  canvas.strip { display:block; width:100%; image-rendering:pixelated; }
+  footer { background:var(--ground); color:#bda98a; font:12px/1.5 system-ui,sans-serif; text-align:center; padding:0 14px 18px; margin-top:20px; }
+  footer p { max-width:70ch; margin:14px auto 0; }
+
+  main { max-width:1060px; margin:0 auto; padding:18px 14px 0; display:grid; gap:18px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+
+  /* ---- cards: edged with a woven checker strip ---- */
+  section { background:var(--card); border:1px solid var(--line); padding:0 16px 16px; position:relative; }
+  section::before { content:''; display:block; height:8px; margin:0 -16px 12px;
+    background: repeating-conic-gradient(var(--red) 0 25%, var(--cream) 0 50%) 0 0 / 8px 8px; }
+  section.wide { grid-column: 1 / -1; }
+  h2 { margin:0 0 8px; font-size:1.05rem; display:flex; align-items:center; gap:10px; letter-spacing:.03em; }
+  .dia { flex:none; width:26px; height:26px; background:var(--red); transform:rotate(45deg); display:grid; place-items:center; box-shadow:0 0 0 2px var(--card), 0 0 0 3px var(--ochre); }
+  .dia b { transform:rotate(-45deg); color:#fff; font:700 12px system-ui,sans-serif; }
+
+  label.f { display:block; font:600 13px system-ui,sans-serif; margin:10px 0 3px; color:var(--muted); }
+  input[type=text], input[type=date], textarea, select { width:100%; padding:8px; border:1px solid var(--line); border-radius:2px; font:15px system-ui,sans-serif; background:#fff; color:var(--ink); }
+  button { font:600 14px system-ui,sans-serif; padding:9px 14px; border-radius:2px; border:1px solid var(--red-d); background:var(--red); color:#fff; cursor:pointer; box-shadow:0 3px 0 var(--red-d); }
+  button:active { transform:translateY(2px); box-shadow:0 1px 0 var(--red-d); }
+  button.alt { background:var(--card); color:var(--red); box-shadow:0 3px 0 var(--line); border-color:var(--red); }
+  button:disabled { opacity:.45; cursor:default; box-shadow:none; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .chip { font:13px system-ui,sans-serif; padding:6px 10px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; box-shadow:none; border-radius:2px; }
+  .chip.on { background:var(--ochre); border-color:#8f5f14; color:var(--ground); font-weight:700; }
+  .chip .n { display:inline-block; background:var(--ground); color:var(--cream); min-width:18px; text-align:center; margin-right:6px; font-size:11px; padding:1px 3px; }
+  .sw { width:30px; height:30px; padding:0; border:2px solid #fff; box-shadow:0 0 0 1px var(--line); border-radius:0; }
+  .sw.on { box-shadow:0 0 0 3px var(--ground); }
+  .swrow { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:6px; font:12px system-ui,sans-serif; color:var(--muted); }
+  .counter { display:flex; align-items:center; gap:12px; font:15px system-ui,sans-serif; }
+  .counter button { padding:3px 13px; font-size:18px; }
+  svg#map { width:100%; height:auto; background:#e9d9b6; border:1px solid var(--line); }
+  .note { font:12px/1.45 system-ui,sans-serif; color:var(--muted); margin-top:6px; }
+  .tip { font:13px/1.45 system-ui,sans-serif; background:#f6ecd0; border-left:4px solid var(--ochre); padding:8px 10px; margin-top:8px; }
+  .warn { background:#f6dcd6; border-left-color:var(--red); color:#5c140e; }
+  .good { background:#e1eedd; border-left-color:#3d7a3a; }
+  .ph { font:11px system-ui,sans-serif; background:var(--ground); color:#f0d9a8; padding:1px 5px; margin-left:4px; }
+
+  /* ---- product and path choices ---- */
+  .opts { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); margin-top:6px; }
+  .opt { display:flex; gap:10px; align-items:flex-start; border:2px solid var(--line); background:#fff; padding:10px; cursor:pointer; font:14px system-ui,sans-serif; }
+  .opt input { margin-top:3px; }
+  .opt.sel { border-color:var(--red); background:#fff7e8; }
+  .opt.off { opacity:.5; cursor:default; border-style:dashed; }
+  .opt small { display:block; color:var(--muted); margin-top:2px; }
+  .shape { flex:none; background:var(--ground); border:2px solid var(--red); }
+  .shape.p { width:22px; height:32px; } .shape.l { width:42px; height:20px; margin-top:6px; }
+
+  /* ---- the rug on its wall rod or table ---- */
+  #rugwrap { text-align:center; padding:22px 14px 26px; background:#e7d8b8; position:relative; overflow-x:auto; }
+  #rugwrap.table { background-color:#7e5033; background-image:repeating-linear-gradient(0deg, rgba(0,0,0,.09) 0 2px, transparent 2px 9px), linear-gradient(180deg,#8a5a3c,#6f442b); }
+  .rod { height:12px; margin:0 auto -4px; background:linear-gradient(#a9743f,#6f4524); border-radius:6px; box-shadow:0 3px 5px rgba(0,0,0,.35); position:relative; z-index:2; }
+  #rugwrap.table .rod { display:none; }
+  canvas#rug { max-width:100%; height:auto; box-shadow:0 6px 14px rgba(0,0,0,.4); image-rendering:pixelated; position:relative; }
+  .meta { font:13px system-ui,sans-serif; color:var(--muted); margin-top:8px; }
+
+  .motif { display:flex; gap:10px; align-items:center; padding:7px 0; border-bottom:1px dashed var(--line); font-size:14px; }
+  .motif canvas { flex:none; background:var(--ground); border:2px solid var(--ground); image-rendering:pixelated; }
+  .motif b { display:block; font-family:system-ui,sans-serif; font-size:13px; }
+  .weaver { margin-top:12px; padding:10px; background:#f6ecd0; border-left:4px solid var(--ochre); font-size:14px; }
+  ol.status { list-style:none; padding:0; margin:10px 0 0; font:13px system-ui,sans-serif; }
+  ol.status li { padding:5px 0 5px 26px; position:relative; color:var(--muted); }
+  ol.status li::before { content:''; position:absolute; left:4px; top:8px; width:11px; height:11px; background:#fff; border:2px solid var(--line); transform:rotate(45deg); }
+  ol.status li.done { color:var(--ink); font-weight:600; } ol.status li.done::before { background:var(--red); border-color:var(--red); }
+  fieldset { border:1px solid var(--line); margin:8px 0; padding:6px 10px; }
+  fieldset label { display:inline-block; margin:2px 12px 2px 0; font:14px system-ui,sans-serif; }
+  pre { background:var(--ground); color:#e9dcc0; padding:10px; font-size:12px; overflow:auto; max-height:200px; }
+  .ok { color:#1d6b3a; font:600 13px system-ui,sans-serif; margin-top:8px; }
 </style>
 </head>
 <body>
 <header>
+  <p class="ar">السدو · الظفرة</p>
   <h1>Woven Journey</h1>
-  <p>Your visit to Al Dhafra, turned into a Sadu rug. Enter a festival journey and the generator turns it into a unique pattern. Each band is a traditional motif standing for one part of the visit, ready for an Al Dhafra weaver to hand-weave.</p>
+  <p class="sub">Tell us who you are and where you went. An Al Dhafra weaver turns it into a Sadu piece made only for you.</p>
+  <span class="sim">Prototype: GPS is simulated (approximate Madinat Zayed coordinates). Lead times are placeholders.</span>
+  <canvas class="strip" id="stripTop" aria-hidden="true"></canvas>
 </header>
+
 <main>
-  <form class="panel" id="f">
-    <label for="name">Visitor name</label>
-    <input type="text" id="name" value="Mariam" maxlength="40">
-    <label for="date">Date of visit</label>
-    <input type="date" id="date" value="2026-12-18">
-    <label for="camels">Camels seen</label>
-    <input type="number" id="camels" value="5" min="0" max="12">
-    <label>Places visited</label>
-    <div class="checks">
-      <label><input type="checkbox" value="camel" checked> Camel beauty contest</label>
-      <label><input type="checkbox" value="dune" checked> Tal Moreeb dune</label>
-      <label><input type="checkbox" value="palm" checked> Liwa Date Festival</label>
-      <label><input type="checkbox" value="tent"> Heritage souq &amp; majlis</label>
-      <label><input type="checkbox" value="stars"> Night at a desert camp</label>
-      <label><input type="checkbox" value="sea"> Al Dhafra coast / Mirfa</label>
+  <section>
+    <h2><span class="dia"><b>1</b></span>About you</h2>
+    <label class="f" for="name">Your name</label>
+    <input id="name" type="text" maxlength="24" value="Aisha">
+    <label class="f" for="origin">Where are you from?</label>
+    <input id="origin" type="text" list="countries" placeholder="Country or city" autocomplete="off">
+    <datalist id="countries"></datalist>
+    <label class="f" for="date">Date of your visit</label>
+    <input id="date" type="date">
+    <p class="note">Your name is woven as a coded signature. Your visit date chooses the season's colours.</p>
+  </section>
+
+  <section>
+    <h2><span class="dia"><b>2</b></span>Your visit</h2>
+    <label class="f">Places you went (tap in the order you visited)</label>
+    <div class="chips" id="chips"></div>
+    <label class="f">Camels you met</label>
+    <div class="counter"><button class="alt" id="camMinus" aria-label="fewer camels">&minus;</button><b id="camN">0</b><button class="alt" id="camPlus" aria-label="more camels">+</button></div>
+    <div class="row">
+      <button id="walk">Simulate a festival walk</button>
+      <button class="alt" id="reset">Clear</button>
     </div>
-    <button type="submit">Weave my journey</button>
-  </form>
-  <section class="out">
-    <svg id="rug" xmlns="http://www.w3.org/2000/svg"></svg>
-    <div class="card">
-      <h2 id="title">The story in your rug</h2>
-      <div class="sub" id="sub"></div>
-      <ol id="story"></ol>
-      <p class="note">Prototype for Tatweer Hackathon Edition 2, Track 2: Community. Motif meanings are working labels and will be checked with Al Dhafra weavers before production. Each finished rug ships with a card naming its weaver.</p>
+    <div class="tip" id="visitTip" hidden></div>
+    <svg id="map" viewBox="0 0 400 300" role="img" aria-label="Map of festival stations and your walking trail" style="margin-top:10px"></svg>
+    <div class="note">Station positions are placeholders around Madinat Zayed until the organisers share a site map. A station counts as visited within 40 m of the trail.</div>
+  </section>
+
+  <section class="wide">
+    <h2><span class="dia"><b>3</b></span>Make it yours</h2>
+    <div style="display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div>
+        <label class="f">Your interests (pick up to 3)</label>
+        <div class="chips" id="interestChips"></div>
+        <label class="f" for="request">Anything else you would like on it?</label>
+        <textarea id="request" rows="3" placeholder="e.g. my grandmother's favourite flower, a family emblem…"></textarea>
+        <p class="note">A weaver reads this and tells you what can be woven on a grid before anything is made. You approve the final design.</p>
+      </div>
+      <div>
+        <label class="f">A home band: a symbol and two colours that feel like home</label>
+        <div class="chips" id="homeChips"></div>
+        <div class="swrow">Colour 1: <span id="sw1" style="display:flex;gap:6px"></span></div>
+        <div class="swrow">Colour 2: <span id="sw2" style="display:flex;gap:6px"></span></div>
+        <div class="tip" id="originTip">Choose the symbol and colours yourself. A weaver will talk with you if you want a traditional pattern from your home included, so it is done with care.</div>
+      </div>
     </div>
   </section>
+
+  <section class="wide">
+    <h2><span class="dia"><b>4</b></span>Your piece and when you want it</h2>
+    <label class="f">What should it be?</label>
+    <div class="opts" id="products"></div>
+    <label class="f">How do you want to get it?</label>
+    <div class="opts" id="paths"></div>
+    <div class="tip" id="window"></div>
+  </section>
+
+  <section class="wide">
+    <h2><span class="dia"><b>5</b></span>Your Sadu pattern</h2>
+    <div id="rugwrap"><div class="rod"></div><canvas id="rug" width="10" height="10"></canvas></div>
+    <div class="meta" id="rugmeta"></div>
+    <div class="row">
+      <button id="dlpng">Download image (PNG)</button>
+      <button class="alt" id="dlcsv">Download weaver's chart (CSV)</button>
+    </div>
+    <p class="note">The chart is one line per row of the piece, using colour numbers (0 to 6, listed at the top of the file), so a weaver can follow it row by row. Same inputs, same pattern, every time.</p>
+  </section>
+
+  <section>
+    <h2><span class="dia"><b>6</b></span>What your piece says</h2>
+    <div id="card"></div>
+    <div class="weaver">It would be woven by an Al Dhafra weaver, named on the card that comes with it. <i>(Prototype: weaver assignment is not live yet.)</i></div>
+    <p class="note">Motif meanings are working labels for this prototype, to be confirmed with partner weavers.</p>
+  </section>
+
+  <section>
+    <h2><span class="dia"><b>7</b></span>Reserve it (simulated)</h2>
+    <label class="f" for="email">Email or phone</label>
+    <input id="email" type="text" placeholder="where we send the order ticket">
+    <label class="f" for="ordernote">Note for the weaver</label>
+    <textarea id="ordernote" rows="2" placeholder="Optional"></textarea>
+    <div class="row"><button id="order">Reserve my piece</button></div>
+    <div class="ok" id="orderok" hidden></div>
+    <ol class="status" id="status" hidden></ol>
+    <p class="note">No payment is taken. The reservation is saved on this device and as a downloadable ticket. Shipping cost, customs and the final price come from the weaver's review, not from this prototype.</p>
+  </section>
+
+  <section class="wide">
+    <h2><span class="dia"><b>8</b></span>Tester feedback</h2>
+    <p class="note" style="margin-top:0">For testers outside the team: try the steps above, then answer these questions. It takes under two minutes.</p>
+    <label class="f" for="role">Your role (a role is enough, no name needed)</label>
+    <input id="role" type="text" placeholder="e.g. student, teacher, tourist, designer">
+    <fieldset><legend class="note">Did you understand what the pattern means?</legend>
+      <label><input type="radio" name="u" value="1"> 1 Not at all</label><label><input type="radio" name="u" value="2"> 2</label><label><input type="radio" name="u" value="3"> 3</label><label><input type="radio" name="u" value="4"> 4</label><label><input type="radio" name="u" value="5"> 5 Completely</label>
+    </fieldset>
+    <fieldset><legend class="note">Would you order a hand-woven piece of your visit?</legend>
+      <label><input type="radio" name="o" value="yes"> Yes</label><label><input type="radio" name="o" value="maybe"> Maybe</label><label><input type="radio" name="o" value="no"> No</label>
+    </fieldset>
+    <fieldset><legend class="note">Which way would you order?</legend>
+      <label><input type="radio" name="p" value="before"> Before my visit, collect it there</label><label><input type="radio" name="p" value="festival"> At the festival, shipped home</label><label><input type="radio" name="p" value="neither"> Neither</label>
+    </fieldset>
+    <label class="f" for="fb1">What confused you or didn't work?</label>
+    <textarea id="fb1" rows="2"></textarea>
+    <label class="f" for="fb2">What would make you want to buy one?</label>
+    <textarea id="fb2" rows="2"></textarea>
+    <div class="row"><button id="fbsave">Save my feedback</button><button class="alt" id="fbcopy">Copy feedback to send to the team</button></div>
+    <div class="ok" id="fbok" hidden></div>
+    <pre id="fbout" hidden></pre>
+  </section>
 </main>
-<script>
-const C={r:'#8E1F1C',k:'#1B1714',w:'#EFE4CC',o:'#C2862E',g:'#5B6B4A',b:'#2E3A55'};
-const W=47;           // rug width in woven cells
-const CELL=8;
 
-const BM={
-  camel:["......11..","..111.111.",".11111111.",".1111111..",".1.1..1.1.",".1.1..1.1."],
-  palm:["1..1..1",".1.1.1.","..111..","...1...","...1...","..111.."],
-  tent:["....1....","...111...","..11111..",".111.111.","111...111"],
-  star:["..1..",".1.1.","1...1",".1.1.","..1.."],
-  eye:[".1.","111",".1."]
-};
+<footer>
+  <canvas class="strip" id="stripBottom" aria-hidden="true"></canvas>
+  <p>Al Sadu is the Bedouin women's weaving craft that UNESCO lists as heritage in urgent need of safeguarding. This prototype is a proof of concept, made to be shaped with the weavers who keep the craft alive.</p>
+</footer>
 
-function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
-function rng(seed){return()=>{seed=(seed+0x6D2B79F5)>>>0;let t=seed;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
-
-let rows=[];
-const blank=c=>Array(W).fill(c);
-function solid(c,n=1){for(let i=0;i<n;i++)rows.push(blank(c))}
-function stripe(cs){cs.forEach(c=>rows.push(blank(c)))}
-// tile a bitmap across a band, centred, `count` copies (or as many as fit)
-function band(bm,fg,bg,count,gap=2){
-  const h=bm.length,w=bm[0].length;
-  const fit=Math.floor((W-2+gap)/(w+gap));
-  let left=Math.max(1,count??fit);
-  solid(bg);
-  while(left>0){
-    const n=Math.min(left,fit);left-=n;
-    const total=n*w+(n-1)*gap, x0=Math.floor((W-total)/2);
-    for(let y=0;y<h;y++){const r=blank(bg);
-      for(let i=0;i<n;i++)for(let x=0;x<w;x++)if(bm[y][x]==='1')r[x0+i*(w+gap)+x]=fg;
-      rows.push(r)}
-    solid(bg);
-  }
-}
-function zigzag(fg,bg,amp,period){
-  for(let y=0;y<amp;y++){const r=blank(bg);
-    for(let x=0;x<W;x++){const p=x%period, d=Math.min(p,period-p); if(d*amp/(period/2)>=amp-1-y)r[x]=fg}
-    rows.push(r)}
-}
-function waves(fg,bg){for(let y=0;y<4;y++){const r=blank(bg);for(let x=0;x<W;x++)if((x+y*2)%6<2)r[x]=fg;rows.push(r)}}
-function dateBorder(day,month,fg,bg){
-  // day of month = number of 'eye' diamonds, month = ochre ticks between them
-  let left=day;
-  while(left>0){const n=Math.min(left,15);left-=n;const r1=blank(bg),r2=blank(bg),r3=blank(bg);
-    const step=n>1?Math.floor((W-4)/(n-1)):0, x0=Math.floor((W-1-(n-1)*step)/2);
-    for(let i=0;i<n;i++){const x=x0+i*step;r1[x]=fg;r2[x-1]=fg;r2[x]=fg;r2[x+1]=fg;r3[x]=fg}
-    rows.push(r1,r2,r3);}
-  const t=blank(bg);for(let i=0;i<month;i++)t[Math.floor((W-month*2)/2)+i*2]=C.o;rows.push(t);
-}
-function nameBand(name,fg,bg){
-  // each letter of the name becomes a column of the central diamond chain (letter code -> height)
-  const letters=name.toUpperCase().replace(/[^A-Z]/g,'').slice(0,9)||'X';
-  const H=7;const grid=Array.from({length:H},()=>blank(bg));
-  const span=Math.floor((W-2)/letters.length);
-  [...letters].forEach((ch,i)=>{const cx=1+i*span+Math.floor(span/2);const hgt=1+((ch.charCodeAt(0)-65)%3);
-    for(let y=0;y<H;y++){const d=Math.abs(y-3);const half=Math.max(0,hgt-d);for(let x=-half;x<=half;x++)if(cx+x>0&&cx+x<W-1)grid[y][cx+x]=fg}});
-  solid(bg);grid.forEach(r=>rows.push(r));solid(bg);
-}
-
-function weave(){
-  const name=document.getElementById('name').value.trim()||'Visitor';
-  const dateStr=document.getElementById('date').value||'2026-12-18';
-  const camels=Math.max(0,Math.min(12,+document.getElementById('camels').value||0));
-  const places=[...document.querySelectorAll('.checks input:checked')].map(i=>i.value);
-  const d=new Date(dateStr+'T12:00:00');const day=d.getDate(),month=d.getMonth()+1;
-  const R=rng(hash(name+dateStr+places.join()+camels));
-  rows=[];const story=[];
-  const pairs=[[C.r,C.k],[C.k,C.w],[C.r,C.w],[C.k,C.r]];
-  const pick=()=>pairs[Math.floor(R()*pairs.length)];
-
-  // outer border: the date
-  stripe([C.k,C.w,C.k]);dateBorder(day,month,C.r,C.w);stripe([C.k,C.w,C.r,C.r,C.w]);const borderLen=rows.length;
-  story.push(`<b>Top and bottom borders</b>: ${day} diamond "eyes" for the ${day}${['th','st','nd','rd'][(day%10<4&&Math.floor(day/10)!==1)?day%10:0]} day, and ${month} ochre threads for month ${month}. The date of your visit, woven in.`);
-
-  // name band
-  nameBand(name,C.r,C.k);
-  story.push(`<b>Name band</b>: a chain of red diamonds on black, one diamond for each letter of <i>${name.replace(/</g,'')}</i>. The size of each diamond comes from the letter, so no two names weave the same.`);
-  stripe([C.w,C.o,C.w]);
-
-  const order=['camel','dune','palm','tent','stars','sea'].filter(p=>places.includes(p));
-  for(const p of order){
-    const [fg,bg]=pick();
-    if(p==='camel'){band(BM.camel,fg===C.w?C.k:fg,bg===C.r?C.w:bg,Math.max(1,camels));
-      story.push(`<b>Camel band</b>: ${Math.max(1,camels)} camel${camels===1?'':'s'}, one for each camel you saw at the contest. The camel is wealth and patience in Bedouin life.`)}
-    if(p==='dune'){zigzag(C.o,C.w,5,10);zigzag(C.r,C.o,3,10);
-      story.push(`<b>Dune band</b>: ochre and red zigzags for the sand dunes of Tal Moreeb, the slopes the desert is known for.`)}
-    if(p==='palm'){band(BM.palm,C.g,C.w,null,3);
-      story.push(`<b>Palm band</b>: a row of date palms for the Liwa Date Festival and the oasis farms that feed the region.`)}
-    if(p==='tent'){band(BM.tent,C.w,C.k,null,3);
-      story.push(`<b>Tent band</b>: the bayt al-sha'ar (goat-hair tent) for hospitality, the majlis and the souq. Sadu was first woven to make the tent itself.`)}
-    if(p==='stars'){band(BM.star,C.o,C.k,null,3);
-      story.push(`<b>Star band</b>: ochre stars on black for a night in the desert, and the stars Bedouin used to find their way.`)}
-    if(p==='sea'){waves(C.b,C.w);
-      story.push(`<b>Water band</b>: indigo waves for the Al Dhafra coast.`)}
-    stripe([C.k,C.w,C.r,C.w,C.k]);
-  }
-  if(!order.length){band(BM.eye,C.r,C.w,null,3);story.push(`<b>Eye band</b>: rows of small diamonds, a protective motif that stands in until you add places.`);stripe([C.k,C.w,C.k])}
-
-  // mirror: Sadu pieces are often symmetric top/bottom
-  const top=rows.slice(0, rows.length);
-  rows=top.concat(top.slice(0,borderLen).reverse());
-
-  render();
-  document.getElementById('title').textContent=`${name}'s journey, in Sadu`;
-  document.getElementById('sub').textContent=`${d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})} · ${order.length} place${order.length===1?'':'s'} · ${camels} camel${camels===1?'':'s'} · pattern #${hash(name+dateStr+places.join()+camels).toString(36).toUpperCase().slice(0,6)}`;
-  document.getElementById('story').innerHTML=story.map(s=>`<li>${s}</li>`).join('');
-}
-
-function render(){
-  const svg=document.getElementById('rug');const H=rows.length;const fr=18;
-  const w=W*CELL,h=H*CELL+fr*2;
-  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('width',Math.min(w,376));
-  let s='';
-  // fringe
-  for(let x=4;x<w;x+=6){s+=`<line x1="${x}" y1="0" x2="${x}" y2="${fr}" stroke="#d9cbb0" stroke-width="2"/><line x1="${x}" y1="${h-fr}" x2="${x}" y2="${h}" stroke="#d9cbb0" stroke-width="2"/>`}
-  rows.forEach((r,y)=>{let x=0;while(x<W){let e=x;while(e<W&&r[e]===r[x])e++;
-    s+=`<rect x="${x*CELL}" y="${fr+y*CELL}" width="${(e-x)*CELL}" height="${CELL}" fill="${r[x]}"/>`;x=e}});
-  // subtle weft texture
-  for(let y=0;y<H;y++)s+=`<rect x="0" y="${fr+y*CELL+CELL-1}" width="${w}" height="1" fill="#000" opacity=".07"/>`;
-  svg.innerHTML=s;
-}
-
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();weave()});
-document.querySelectorAll('#f input').forEach(i=>i.addEventListener('input',weave));
-weave();
-</script>
+<script src="sadu.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
