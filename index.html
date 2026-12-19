@@ -5,45 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Woven Journey: your visit, woven in Sadu</title>
 <style>
-  :root { --ground:#1b1511; --red:#a3281f; --red-d:#6e1a14; --cream:#efe6d2; --ochre:#c98a2b; --teal:#2f5d62;
-          --sand:#efe3c8; --card:#fbf5e6; --line:#d8c8a6; --ink:#2a1d14; --muted:#6f5e4c; }
+  :root { --ground:#1b1511; --ground2:#2a1f17; --red:#a3281f; --red-d:#6e1a14; --cream:#efe6d2; --ochre:#c98a2b; --ochre-d:#8f5f14;
+          --teal:#2f5d62; --green:#2f7a45; --sand:#efe3c8; --card:#fbf5e6; --line:#d8c8a6; --ink:#2a1d14; --muted:#6f5e4c; }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: Georgia, 'Times New Roman', serif; color:var(--ink); line-height:1.45;
-         background-color:var(--sand);
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; color:var(--ink); line-height:1.45; background-color:var(--sand);
          background-image: repeating-linear-gradient(90deg, rgba(60,40,20,.035) 0 2px, transparent 2px 7px); }
+  [hidden] { display:none !important; }
+  b, strong { font-weight:700; }
 
   /* ---- masthead: a woven band ---- */
-  header { background:var(--ground); color:var(--cream); padding:26px 18px 0; text-align:center; }
-  header .ar { font-size:1.15rem; letter-spacing:.08em; color:var(--ochre); margin:0 0 2px; }
-  header h1 { margin:0; font-size:2.1rem; letter-spacing:.06em; font-weight:400; text-transform:uppercase; }
-  header p.sub { margin:8px auto 14px; max-width:58ch; color:#d8c9ad; }
-  .sim { display:inline-block; margin:0 0 16px; font:12px/1.2 system-ui,sans-serif; background:#33261b; color:#f0d9a8; padding:5px 10px; border:1px solid #5a4631; }
+  header { background:var(--ground); color:var(--cream); padding:14px 18px 0; text-align:center; }
+  header .ar { font-size:1.1rem; letter-spacing:.08em; color:var(--ochre); margin:0 0 2px; }
+  header h1 { margin:0; font-size:1.8rem; letter-spacing:.07em; font-weight:400; text-transform:uppercase; }
+  header p.sub { margin:4px auto 10px; max-width:62ch; color:#d8c9ad; }
+  .sim { display:inline-block; margin:0 0 12px; font:12px/1.2 system-ui,sans-serif; background:#33261b; color:#f0d9a8; padding:5px 10px; border:1px solid #5a4631; }
   canvas.strip { display:block; width:100%; image-rendering:pixelated; }
-  footer { background:var(--ground); color:#bda98a; font:12px/1.5 system-ui,sans-serif; text-align:center; padding:0 14px 18px; margin-top:20px; }
-  footer p { max-width:70ch; margin:14px auto 0; }
+  footer { background:var(--ground); color:#bda98a; font:12px/1.5 system-ui,sans-serif; text-align:center; padding:0 14px 18px; margin-top:26px; }
+  footer p { max-width:76ch; margin:14px auto 0; }
 
-  main { max-width:1060px; margin:0 auto; padding:18px 14px 0; display:grid; gap:18px; grid-template-columns: 1fr 1fr; }
-  @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+  /* ---- navigation between the two sides ---- */
+  nav.nav { position:sticky; top:0; z-index:20; background:var(--ground2); border-bottom:3px solid var(--red); display:flex; justify-content:center; gap:4px; padding:0 10px; flex-wrap:wrap; }
+  nav.nav .grp { display:flex; align-items:stretch; gap:2px; }
+  nav.nav .who { align-self:center; font:700 10px system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--ochre); margin:0 8px 0 14px; }
+  nav.nav a { color:#e8dcc2; text-decoration:none; font:600 14px system-ui,sans-serif; padding:13px 14px 11px; border-bottom:3px solid transparent; margin-bottom:-3px; display:flex; align-items:center; gap:8px; }
+  nav.nav a:hover { color:#fff; background:rgba(255,255,255,.05); }
+  nav.nav a.on { color:#fff; border-bottom-color:var(--ochre); background:rgba(201,138,43,.14); }
+  .badge { background:var(--red); color:#fff; font:700 11px system-ui,sans-serif; min-width:19px; height:19px; padding:0 5px; border-radius:10px; display:inline-grid; place-items:center; }
+  .badge.zero { display:none; }
 
-  /* ---- cards: edged with a woven checker strip ---- */
-  section { background:var(--card); border:1px solid var(--line); padding:0 16px 16px; position:relative; }
-  section::before { content:''; display:block; height:8px; margin:0 -16px 12px;
+  main, .wrap { max-width:1060px; margin:0 auto; padding:18px 14px 0; }
+  main { display:grid; gap:18px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 820px) { main { grid-template-columns: minmax(0,1fr); } }
+  main > * { min-width:0; }
+  .view { animation: fade .25s ease; }
+  @keyframes fade { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+
+  /* ---- cards edged with a woven checker strip ---- */
+  section, .panel { background:var(--card); border:1px solid var(--line); padding:0 16px 16px; position:relative; }
+  section::before, .panel::before { content:''; display:block; height:8px; margin:0 -16px 12px;
     background: repeating-conic-gradient(var(--red) 0 25%, var(--cream) 0 50%) 0 0 / 8px 8px; }
+  .panel.plain::before { display:none; } .panel.plain { padding-top:14px; }
   section.wide { grid-column: 1 / -1; }
   h2 { margin:0 0 8px; font-size:1.05rem; display:flex; align-items:center; gap:10px; letter-spacing:.03em; }
+  h3 { margin:14px 0 6px; font:700 12px system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
   .dia { flex:none; width:26px; height:26px; background:var(--red); transform:rotate(45deg); display:grid; place-items:center; box-shadow:0 0 0 2px var(--card), 0 0 0 3px var(--ochre); }
   .dia b { transform:rotate(-45deg); color:#fff; font:700 12px system-ui,sans-serif; }
 
   label.f { display:block; font:600 13px system-ui,sans-serif; margin:10px 0 3px; color:var(--muted); }
-  input[type=text], input[type=date], textarea, select { width:100%; padding:8px; border:1px solid var(--line); border-radius:2px; font:15px system-ui,sans-serif; background:#fff; color:var(--ink); }
+  input[type=text], input[type=date], input[type=number], textarea, select { width:100%; padding:8px; border:1px solid var(--line); border-radius:2px; font:15px system-ui,sans-serif; background:#fff; color:var(--ink); }
+  input:focus, textarea:focus, select:focus, button:focus-visible { outline:3px solid rgba(201,138,43,.55); outline-offset:1px; }
   button { font:600 14px system-ui,sans-serif; padding:9px 14px; border-radius:2px; border:1px solid var(--red-d); background:var(--red); color:#fff; cursor:pointer; box-shadow:0 3px 0 var(--red-d); }
-  button:active { transform:translateY(2px); box-shadow:0 1px 0 var(--red-d); }
+  button:active:not(:disabled) { transform:translateY(2px); box-shadow:0 1px 0 var(--red-d); }
   button.alt { background:var(--card); color:var(--red); box-shadow:0 3px 0 var(--line); border-color:var(--red); }
-  button:disabled { opacity:.45; cursor:default; box-shadow:none; }
+  button.ok-btn { background:var(--green); border-color:#1d5a30; box-shadow:0 3px 0 #1d5a30; }
+  button.dark { background:var(--ground); border-color:#000; box-shadow:0 3px 0 #000; }
+  button.small { padding:5px 10px; font-size:12px; box-shadow:0 2px 0 var(--red-d); }
+  button.alt.small { box-shadow:0 2px 0 var(--line); }
+  button:disabled { opacity:.45; cursor:not-allowed; box-shadow:none; }
   .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px; }
   .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
   .chip { font:13px system-ui,sans-serif; padding:6px 10px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; box-shadow:none; border-radius:2px; }
-  .chip.on { background:var(--ochre); border-color:#8f5f14; color:var(--ground); font-weight:700; }
+  .chip.on { background:var(--ochre); border-color:var(--ochre-d); color:var(--ground); font-weight:700; }
   .chip .n { display:inline-block; background:var(--ground); color:var(--cream); min-width:18px; text-align:center; margin-right:6px; font-size:11px; padding:1px 3px; }
   .sw { width:30px; height:30px; padding:0; border:2px solid #fff; box-shadow:0 0 0 1px var(--line); border-radius:0; }
   .sw.on { box-shadow:0 0 0 3px var(--ground); }
@@ -55,9 +78,10 @@
   .tip { font:13px/1.45 system-ui,sans-serif; background:#f6ecd0; border-left:4px solid var(--ochre); padding:8px 10px; margin-top:8px; }
   .warn { background:#f6dcd6; border-left-color:var(--red); color:#5c140e; }
   .good { background:#e1eedd; border-left-color:#3d7a3a; }
-  .ph { font:11px system-ui,sans-serif; background:var(--ground); color:#f0d9a8; padding:1px 5px; margin-left:4px; }
+  .ph { font:11px system-ui,sans-serif; background:var(--ground); color:#f0d9a8; padding:1px 5px; margin-left:4px; white-space:nowrap; }
+  .sample { font:700 10px system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; background:var(--ochre); color:var(--ground); padding:2px 6px; margin-left:6px; vertical-align:middle; }
 
-  /* ---- product and path choices ---- */
+  /* ---- choices ---- */
   .opts { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); margin-top:6px; }
   .opt { display:flex; gap:10px; align-items:flex-start; border:2px solid var(--line); background:#fff; padding:10px; cursor:pointer; font:14px system-ui,sans-serif; }
   .opt input { margin-top:3px; }
@@ -73,31 +97,137 @@
   .rod { height:12px; margin:0 auto -4px; background:linear-gradient(#a9743f,#6f4524); border-radius:6px; box-shadow:0 3px 5px rgba(0,0,0,.35); position:relative; z-index:2; }
   #rugwrap.table .rod { display:none; }
   canvas#rug { max-width:100%; height:auto; box-shadow:0 6px 14px rgba(0,0,0,.4); image-rendering:pixelated; position:relative; }
+  canvas.rugc { image-rendering:pixelated; box-shadow:0 4px 10px rgba(0,0,0,.35); max-width:100%; height:auto; }
+  .stage { background:#e7d8b8; padding:16px; text-align:center; }
+  .stage.table { background-color:#7e5033; background-image:repeating-linear-gradient(0deg, rgba(0,0,0,.09) 0 2px, transparent 2px 9px), linear-gradient(180deg,#8a5a3c,#6f442b); }
   .meta { font:13px system-ui,sans-serif; color:var(--muted); margin-top:8px; }
 
   .motif { display:flex; gap:10px; align-items:center; padding:7px 0; border-bottom:1px dashed var(--line); font-size:14px; }
   .motif canvas { flex:none; background:var(--ground); border:2px solid var(--ground); image-rendering:pixelated; }
   .motif b { display:block; font-family:system-ui,sans-serif; font-size:13px; }
-  .weaver { margin-top:12px; padding:10px; background:#f6ecd0; border-left:4px solid var(--ochre); font-size:14px; }
-  ol.status { list-style:none; padding:0; margin:10px 0 0; font:13px system-ui,sans-serif; }
-  ol.status li { padding:5px 0 5px 26px; position:relative; color:var(--muted); }
-  ol.status li::before { content:''; position:absolute; left:4px; top:8px; width:11px; height:11px; background:#fff; border:2px solid var(--line); transform:rotate(45deg); }
-  ol.status li.done { color:var(--ink); font-weight:600; } ol.status li.done::before { background:var(--red); border-color:var(--red); }
+  .weaver-note { margin-top:12px; padding:10px; background:#f6ecd0; border-left:4px solid var(--ochre); font-size:14px; }
   fieldset { border:1px solid var(--line); margin:8px 0; padding:6px 10px; }
   fieldset label { display:inline-block; margin:2px 12px 2px 0; font:14px system-ui,sans-serif; }
   pre { background:var(--ground); color:#e9dcc0; padding:10px; font-size:12px; overflow:auto; max-height:200px; }
   .ok { color:#1d6b3a; font:600 13px system-ui,sans-serif; margin-top:8px; }
+  details.fold { grid-column:1/-1; background:var(--card); border:1px solid var(--line); padding:10px 16px; }
+  details.fold summary { cursor:pointer; font:700 13px system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+
+  /* ---- status pills ---- */
+  .pill { display:inline-block; font:700 11px system-ui,sans-serif; letter-spacing:.04em; padding:3px 8px; border-radius:2px; color:#fff; white-space:nowrap; }
+  .pill.submitted { background:var(--ochre-d); } .pill.quoted, .pill.changes_proposed { background:var(--teal); }
+  .pill.approved, .pill.weaving { background:var(--red); } .pill.ready { background:var(--green); }
+  .pill.declined, .pill.cancelled { background:#7b7367; }
+
+  /* ---- visitor: my order ---- */
+  .page-title { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:6px 0 4px; }
+  .page-title h2 { font-size:1.35rem; margin:0; }
+  .order { display:grid; grid-template-columns: 190px 1fr; gap:0 18px; margin-bottom:18px; padding-bottom:18px; }
+  .order::before { grid-column:1 / -1; }
+  .order .thumb { text-align:center; background:#e7d8b8; padding:12px 8px; align-self:start; }
+  .order .thumb.table { background:#7e5033; }
+  .order .thumb canvas { max-height:300px; width:auto; max-width:100%; }
+  @media (max-width: 720px) { .order { grid-template-columns:1fr; } }
+  .order h4 { margin:0 0 4px; font-size:1.05rem; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .kv { display:grid; grid-template-columns: 130px 1fr; gap:3px 10px; font:13px system-ui,sans-serif; margin:8px 0; }
+  .kv dt { color:var(--muted); } .kv dd { margin:0; }
+  ol.steps { list-style:none; display:flex; padding:0; margin:12px 0; gap:0; font:12px system-ui,sans-serif; }
+  ol.steps li { flex:1; text-align:center; position:relative; color:var(--muted); padding-top:24px; }
+  ol.steps li::before { content:''; position:absolute; top:4px; left:50%; width:14px; height:14px; margin-left:-7px; background:#fff; border:2px solid var(--line); transform:rotate(45deg); z-index:1; }
+  ol.steps li::after { content:''; position:absolute; top:10px; left:-50%; width:100%; height:2px; background:var(--line); }
+  ol.steps li:first-child::after { display:none; }
+  ol.steps li.done { color:var(--ink); } ol.steps li.done::before { background:var(--red); border-color:var(--red); } ol.steps li.done::after { background:var(--red); }
+  ol.steps li.now { color:var(--ink); font-weight:700; } ol.steps li.now::before { background:var(--ochre); border-color:var(--ochre-d); } ol.steps li.now::after { background:var(--red); }
+  .reply { border:2px solid var(--teal); background:#f2f6f4; padding:12px 14px; margin-top:10px; }
+  .reply.green { border-color:var(--green); background:#eef6ea; } .reply.grey { border-color:#7b7367; background:#f1eee8; }
+  .reply h5 { margin:0 0 6px; font:700 13px system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; }
+  table.lines { width:100%; border-collapse:collapse; font:13px system-ui,sans-serif; }
+  table.lines td { padding:4px 0; border-bottom:1px dashed var(--line); vertical-align:top; } table.lines td:last-child { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  table.lines tr.total td { border-bottom:0; border-top:2px solid var(--ink); font-weight:700; font-size:15px; padding-top:7px; }
+  table.lines small { display:block; color:var(--muted); }
+  .compare { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0; }
+  .compare figure { margin:0; text-align:center; background:#e7d8b8; padding:8px; } .compare figcaption { font:700 11px system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; margin-bottom:6px; color:var(--muted); }
+  .compare canvas { max-height:340px; width:auto; max-width:100%; }
+  body:not([data-view=visitor]) header p.sub { display:none; }
+  body:not([data-view=visitor]) header { padding-top:10px; }
+  body:not([data-view=visitor]) header .sim { margin-bottom:8px; }
+  .changes { margin:6px 0 0; padding-left:18px; font:13px system-ui,sans-serif; }
+  .history { list-style:none; padding:0; margin:8px 0 0; font:12px system-ui,sans-serif; color:var(--muted); }
+  .history li { padding:3px 0; } .history b { color:var(--ink); }
+  .pcard { border:2px solid var(--ground); background:#fffdf6; margin-top:10px; padding:0 0 12px; }
+  .pcard canvas.strip { margin-bottom:10px; }
+  .pcard .in { padding:0 14px; font:13px system-ui,sans-serif; } .pcard h6 { margin:0 0 2px; font:400 18px Georgia,serif; letter-spacing:.05em; text-transform:uppercase; }
+  .empty { text-align:center; padding:36px 16px; }
+  .empty p { max-width:50ch; margin:8px auto 14px; }
+
+  /* ---- weaver workspace ---- */
+  .wv { display:grid; grid-template-columns: 350px 1fr; gap:16px; max-width:1400px; margin:0 auto; padding:16px 14px 0; align-items:start; }
+  @media (max-width: 1000px) { .wv { grid-template-columns:1fr; } }
+  .wv .side { position:sticky; top:62px; max-height:calc(100vh - 74px); overflow:auto; }
+  @media (max-width: 1000px) { .wv .side { position:static; max-height:none; } }
+  .me { display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+  .avatar { flex:none; width:40px; height:40px; background:var(--red); transform:rotate(45deg) scale(.82); display:grid; place-items:center; box-shadow:0 0 0 2px var(--card), 0 0 0 3px var(--ochre); }
+  .avatar b { transform:rotate(-45deg); color:#fff; font:700 15px system-ui,sans-serif; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:8px 0 4px; }
+  .stat { background:#fff; border:1px solid var(--line); padding:6px 4px; text-align:center; font:11px system-ui,sans-serif; color:var(--muted); } .stat b { display:block; font:700 20px Georgia,serif; color:var(--ink); }
+  .tabs { display:flex; gap:4px; margin:10px 0 6px; flex-wrap:wrap; }
+  .tabs button { box-shadow:none; background:#fff; color:var(--ink); border-color:var(--line); padding:5px 10px; font-size:12px; } .tabs button.on { background:var(--ground); color:#fff; border-color:var(--ground); }
+  .qcard { display:grid; grid-template-columns:64px 1fr; gap:10px; border:2px solid var(--line); background:#fff; padding:8px; margin-bottom:8px; cursor:pointer; text-align:left; width:100%; font:inherit; color:inherit; box-shadow:none; border-radius:0; }
+  .qcard:hover { border-color:var(--ochre); } .qcard.sel { border-color:var(--red); background:#fff7e8; }
+  .qcard canvas { width:64px; height:72px; object-fit:cover; object-position:top left; background:var(--ground); image-rendering:pixelated; }
+  .qcard b { font:700 14px system-ui,sans-serif; display:block; } .qcard small { font:12px system-ui,sans-serif; color:var(--muted); display:block; margin:1px 0 4px; }
+  .dgrid { display:grid; grid-template-columns:minmax(250px, 340px) 1fr; gap:16px; }
+  .dgrid.rn { grid-template-columns:minmax(380px, 1fr) minmax(380px, 1fr); }
+  @media (max-width: 1150px) { .dgrid, .dgrid.rn { grid-template-columns:1fr; } }
+  .dhead { display:flex; gap:12px; justify-content:space-between; flex-wrap:wrap; align-items:flex-start; margin-bottom:6px; }
+  .dhead h2 { font-size:1.3rem; margin:0 0 2px; } .dhead .sub { font:13px system-ui,sans-serif; color:var(--muted); }
+  .stack { display:grid; gap:12px; align-content:start; }
+  .box { border:1px solid var(--line); background:#fff; padding:10px 12px; } .box > h3:first-child { margin-top:0; }
+  ul.checks { list-style:none; margin:0; padding:0; font:13px system-ui,sans-serif; }
+  ul.checks li { display:grid; grid-template-columns:26px 1fr; gap:8px; padding:6px 0; border-bottom:1px dashed var(--line); align-items:start; } ul.checks li:last-child { border-bottom:0; }
+  ul.checks b { display:block; }
+  .ck { width:18px; height:18px; transform:rotate(45deg); display:grid; place-items:center; margin:3px 0 0 3px; }
+  .ck i { transform:rotate(-45deg); font:700 11px system-ui,sans-serif; font-style:normal; color:#fff; }
+  .ck.pass { background:var(--green); } .ck.warn { background:var(--ochre-d); } .ck.fail { background:var(--red); }
+  .sug { border:2px dashed var(--ochre); background:#fff9ea; padding:9px 11px; margin-bottom:8px; font:13px system-ui,sans-serif; }
+  .sug b { display:block; font-size:14px; } .sug .d { color:var(--muted); margin:2px 0 6px; }
+  .req { background:#fff3d6; border-left:4px solid var(--ochre); padding:8px 10px; font:14px/1.4 Georgia,serif; font-style:italic; margin:6px 0; }
+  .actionbar { border:2px solid var(--ground); background:#fff; padding:12px 14px; }
+  .actionbar .grid { display:grid; grid-template-columns:1fr 200px; gap:12px; }
+  @media (max-width: 700px) { .actionbar .grid { grid-template-columns:1fr; } }
+  .rates { display:grid; grid-template-columns:1fr 84px; gap:5px 8px; font:12px system-ui,sans-serif; align-items:center; } .rates input { padding:4px 6px; font-size:13px; }
+  .stock { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; } .stock label { display:flex; align-items:center; gap:4px; font:12px system-ui,sans-serif; background:#fff; border:1px solid var(--line); padding:3px 6px; cursor:pointer; }
+  .stock i { width:12px; height:12px; display:inline-block; border:1px solid rgba(0,0,0,.3); }
+
+  /* ---- toast and demo tools ---- */
+  #toast { position:fixed; left:50%; bottom:26px; transform:translate(-50%,20px); background:var(--ground); color:#fff; padding:11px 18px; font:600 14px system-ui,sans-serif; border-left:5px solid var(--ochre); box-shadow:0 6px 18px rgba(0,0,0,.35); opacity:0; pointer-events:none; transition:.25s; z-index:60; max-width:90vw; }
+  #toast.on { opacity:1; transform:translate(-50%,0); }
+  #demo { position:fixed; right:14px; bottom:14px; z-index:50; font-family:system-ui,sans-serif; }
+  #demoBtn { background:var(--ground2); border-color:#000; box-shadow:0 3px 0 #000; font-size:12px; padding:7px 11px; }
+  #demoPanel { position:absolute; right:0; bottom:44px; width:260px; background:var(--card); border:2px solid var(--ground); padding:12px; box-shadow:0 8px 20px rgba(0,0,0,.3); }
+  #demoPanel button { display:block; width:100%; margin-bottom:8px; text-align:left; }
+  #demoPanel p { font-size:11px; color:var(--muted); margin:4px 0 0; }
 </style>
 </head>
 <body>
 <header>
   <p class="ar">السدو · الظفرة</p>
   <h1>Woven Journey</h1>
-  <p class="sub">Tell us who you are and where you went. An Al Dhafra weaver turns it into a Sadu piece made only for you.</p>
-  <span class="sim">Prototype: GPS is simulated (approximate Madinat Zayed coordinates). Lead times are placeholders.</span>
+  <p class="sub">Visitors design a personal Sadu piece from their own story. Al Dhafra weavers review it, price it and weave it by hand.</p>
+  <span class="sim">Prototype · GPS is simulated · rates, lead times and prices are placeholders the weaver sets</span>
   <canvas class="strip" id="stripTop" aria-hidden="true"></canvas>
 </header>
 
+<nav class="nav" id="nav" aria-label="Choose a side">
+  <div class="grp"><span class="who">Visitor</span>
+    <a href="#visitor" data-v="visitor">Design your piece</a>
+    <a href="#orders" data-v="orders">My order <span class="badge zero" id="bdOrders">0</span></a></div>
+  <div class="grp"><span class="who">Weaver</span>
+    <a href="#weaver" data-v="weaver">Requests <span class="badge zero" id="bdWeaver">0</span></a></div>
+</nav>
+
+<!-- ================= VISITOR: DESIGN ================= -->
+<div id="view-visitor" class="view">
 <main>
   <section>
     <h2><span class="dia"><b>1</b></span>About you</h2>
@@ -160,36 +290,32 @@
     <div id="rugwrap"><div class="rod"></div><canvas id="rug" width="10" height="10"></canvas></div>
     <div class="meta" id="rugmeta"></div>
     <div class="row">
-      <button id="dlpng">Download image (PNG)</button>
-      <button class="alt" id="dlcsv">Download weaver's chart (CSV)</button>
+      <button class="alt" id="dlpng">Download image (PNG)</button>
     </div>
-    <p class="note">The chart is one line per row of the piece, using colour numbers (0 to 6, listed at the top of the file), so a weaver can follow it row by row. Same inputs, same pattern, every time.</p>
   </section>
 
   <section>
     <h2><span class="dia"><b>6</b></span>What your piece says</h2>
     <div id="card"></div>
-    <div class="weaver">It would be woven by an Al Dhafra weaver, named on the card that comes with it. <i>(Prototype: weaver assignment is not live yet.)</i></div>
+    <div class="weaver-note">It is woven by an Al Dhafra weaver, who is named on the card that comes with it.</div>
     <p class="note">Motif meanings are working labels for this prototype, to be confirmed with partner weavers.</p>
   </section>
 
   <section>
-    <h2><span class="dia"><b>7</b></span>Reserve it (simulated)</h2>
+    <h2><span class="dia"><b>7</b></span>Send it to a weaver</h2>
     <label class="f" for="email">Email or phone</label>
-    <input id="email" type="text" placeholder="where we send the order ticket">
+    <input id="email" type="text" placeholder="where the weaver can reach you">
     <label class="f" for="ordernote">Note for the weaver</label>
     <textarea id="ordernote" rows="2" placeholder="Optional"></textarea>
-    <div class="row"><button id="order">Reserve my piece</button></div>
-    <div class="ok" id="orderok" hidden></div>
-    <ol class="status" id="status" hidden></ol>
-    <p class="note">No payment is taken. The reservation is saved on this device and as a downloadable ticket. Shipping cost, customs and the final price come from the weaver's review, not from this prototype.</p>
+    <div class="row"><button id="order">Send my request to a weaver</button></div>
+    <div class="tip" id="orderMsg" hidden></div>
+    <p class="note">The weaver reviews your design, tells you what can be woven, and sends a price. You approve it before anything is made. No payment is taken in this prototype.</p>
   </section>
 
-  <section class="wide">
-    <h2><span class="dia"><b>8</b></span>Tester feedback</h2>
-    <p class="note" style="margin-top:0">For testers outside the team: try the steps above, then answer these questions. It takes under two minutes.</p>
+  <details class="fold">
+    <summary>Tester feedback (for people trying the prototype)</summary>
     <label class="f" for="role">Your role (a role is enough, no name needed)</label>
-    <input id="role" type="text" placeholder="e.g. student, teacher, tourist, designer">
+    <input id="role" type="text" placeholder="e.g. student, teacher, tourist, weaver, designer">
     <fieldset><legend class="note">Did you understand what the pattern means?</legend>
       <label><input type="radio" name="u" value="1"> 1 Not at all</label><label><input type="radio" name="u" value="2"> 2</label><label><input type="radio" name="u" value="3"> 3</label><label><input type="radio" name="u" value="4"> 4</label><label><input type="radio" name="u" value="5"> 5 Completely</label>
     </fieldset>
@@ -206,15 +332,34 @@
     <div class="row"><button id="fbsave">Save my feedback</button><button class="alt" id="fbcopy">Copy feedback to send to the team</button></div>
     <div class="ok" id="fbok" hidden></div>
     <pre id="fbout" hidden></pre>
-  </section>
+  </details>
 </main>
+</div>
+
+<!-- ================= VISITOR: MY ORDER ================= -->
+<div id="view-orders" class="view wrap" hidden></div>
+
+<!-- ================= WEAVER ================= -->
+<div id="view-weaver" class="view" hidden></div>
 
 <footer>
   <canvas class="strip" id="stripBottom" aria-hidden="true"></canvas>
-  <p>Al Sadu is the Bedouin women's weaving craft that UNESCO lists as heritage in urgent need of safeguarding. This prototype is a proof of concept, made to be shaped with the weavers who keep the craft alive.</p>
+  <p>Al Sadu is the Bedouin women's weaving craft that UNESCO lists as heritage in urgent need of safeguarding. This prototype is a proof of concept, made to be shaped with the weavers who keep the craft alive. Weaver-side checks are rule-based; an AI helper and second AI check are planned for a later stage.</p>
 </footer>
 
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="demo">
+  <div id="demoPanel" hidden>
+    <button id="dSamples" class="dark">Load sample requests</button>
+    <button id="dFill" class="dark">Fill in a sample visitor</button>
+    <button id="dReset" class="alt">Reset everything</button>
+    <p>For recording. Sample requests are marked "Sample". Add <b>?present=1</b> to the address to hide these tools.</p>
+  </div>
+  <button id="demoBtn">Demo tools</button>
+</div>
+
 <script src="sadu.js"></script>
+<script src="weaver.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,44 +1,21 @@
 # Testing Woven Journey
 
-Milestone 3 needs **2 or more real people outside the team** who used the working core themselves. They can be anywhere and can test in person, on a video call, or from a live link. A role is enough; no names needed.
+## Round 2: recorded tests (December 2026)
 
-## Before you start
+All testers are outside the team. Redet's session was filmed for the demo video.
 
-- Send each tester the live link (or `dist/woven-journey.html`).
-- Tell them it is a prototype and the GPS walk is simulated.
-- Do not explain the app first. Watch what they do, or ask them to share their screen.
+| Tester | What they did | What they said | What it told us |
+|---|---|---|---|
+| **Redet**, international student from Ethiopia | Used the visitor side end to end: her details, places in the order she walked, one camel, interests (falcon, night sky, books), a home band, a table runner ordered at the festival, then sent it to a weaver and checked My order. | Understood the pattern completely and would order one. Found the "home band" confusing; suggested calling it "a stripe in your own colours". Would buy because she knows exactly what the design will be, with her name and her journey. | The pattern and the meaning card work. The home band needs a clearer name. Certainty about the final design is what makes someone buy. |
+| **Gelila**, has already been to the festival | Tried the visitor side. | Wants a Sadu piece that connects to her own journey. | People who have been to the festival want the story of their visit, not a generic souvenir. |
+| **Iza**, design student | Reviewed the weaver side: the request, the cost estimate, the checks and the suggestions. | Gave feedback on the cost estimate and the weaving time. Suggested improvements for the AI part, and said weavers may not know AI, so everything must be easy for them. | The weaver tools must stay simple. AI should only be a helper that suggests, never something weavers have to understand. |
 
-## Script (about 5 minutes)
+## Round 1: Milestone 3 (15 December 2026)
 
-Say: "Imagine you just visited the Al Dhafra Festival. Please try the app and talk out loud as you go."
+Five student testers outside the team used the live link on their own devices. They found it easy to use, clean and well organised, and visually appealing.
 
-1. Ask them to enter their name and where they are from, then press **Simulate a festival walk** and watch the rug build.
-2. Ask: "What do you think this pattern is?" (Note their words.)
-3. Ask them to find what **one** of the motifs means, using the "What your piece says" card.
-4. Ask them to pick 1-3 interests and a **home band** (a symbol and two colours), and notice the rug change. Note whether the choices felt right to them.
-5. Ask them to switch between **Wall rug** and **Table runner**.
-6. Ask them to try both ways of getting it (**before my visit** with a future visit date, and **at the festival**) and say which they would choose and why.
-7. Ask them to download the image, then try **Reserve my piece**.
-8. Ask them to fill in the **Tester feedback** form and press **Copy feedback**, then send it to you.
+## What we changed or will change
 
-## Questions to ask at the end
-
-- Would you buy this as a gift or souvenir? Why or why not?
-- What was the most confusing moment?
-- What would you change first?
-- Did the home band and interests feel like *you*? What was missing?
-- Did the cutoff date for ordering before a visit make sense?
-
-## Results log (fill in as you go)
-
-| # | Role | How tested | Completed the walk? | Understood (1-5) | Would order? | Preferred way (before / festival) | Biggest problem | What we changed |
-|---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | |
-| 2 | | | | | | | | |
-| 3 | | | | | | | | |
-
-## Rules for honest reporting
-
-- Only list people who actually used it. Do not list teammates.
-- Record what they said, including the negatives.
-- Say clearly that the GPS is a simulation using approximate real coordinates.
+- Built the weaver side with plain, rule-based checks and one-click suggestions, so a weaver needs no technical or AI knowledge.
+- Next: rename the home band (Redet's suggestion), keep the weaver tools simple and clear, and add AI only as a helper that suggests.
+- Next: test with festival visitors and with Al Dhafra weavers, to confirm motif meanings, weaving times and real prices.
