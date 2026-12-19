@@ -4,6 +4,8 @@ A visitor's story, woven in Sadu. They tell us who they are, where they are from
 
 **Status: final submission (working prototype).**
 
+> **Judges:** start with [`JUDGES.md`](JUDGES.md): how to try it, a data-flow diagram, technical notes, what is new, and what is real versus simulated.
+
 ## Try it
 
 - **Live app:** https://leah6767.github.io/woven-journey/
